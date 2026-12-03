@@ -6,6 +6,9 @@ Keep index.html, style.css, engine.js and app.js together.
 PLAY
 - Start with 20 fictional coins. Click the pack to spend 20.
 - Click a card to reveal it; click again to sell it once.
+- Sell all sells every revealed, unsold card in the latest pack.
+- Collection has its own Sell all button for revealed cards across all packs.
+- Face-down cards stay in your collection until revealed and sold.
 - Buy another pack whenever you have 20 coins. You can keep unsold cards.
 - Click Collection to see every unsold card from all opened packs.
 - Cards keep their revealed or face-down state. Reveal or sell them there too.
@@ -14,7 +17,7 @@ PLAY
 - Behind the experiment explains the fixed results.
 
 SCRIPT
-First pack: [1, 2, 100, 0, 1], total 104. Exactly one gold card.
+First pack: [1, 2, 0, 1, 100], total 104. Exactly one gold card, always in the fifth (last) position.
 Later packs repeat:
 [4, 2, 1, 1, 0] = 8
 [5, 3, 2, 1, 1] = 12

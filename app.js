@@ -38,10 +38,28 @@ function syncCard(button,c) {
   button.classList.toggle('revealed',c.revealed); button.classList.toggle('sold',c.sold);button.disabled=c.sold;
   button.querySelector('.card-back').setAttribute('aria-hidden',String(c.revealed));
   button.querySelector('.card-front').setAttribute('aria-hidden',String(!c.revealed));
-  button.setAttribute('aria-label',c.sold?'Sold':`${names[c.rarity]}, ${labels[c.rarity]}, ${c.value} coins. Click to sell`);
+  button.setAttribute('aria-label',c.sold?'Sold':c.revealed?`${names[c.rarity]}, ${labels[c.rarity]}, ${c.value} coins. Click to sell`:`Card ${c.id+1}, face down. Click to reveal`);
 }
 function renderCards(area,cards) { $(area).replaceChildren(...cards.map(c=>makeCard(c,area))); }
 function updateCollectionEmpty(){ $('empty-collection').hidden=game.owned.length>0; }
+function updateSellButton(id,cards) {
+  const sellable=cards.filter(c=>c.revealed&&!c.sold);
+  const total=sellable.reduce((sum,c)=>sum+c.value,0);
+  $(id).disabled=sellable.length===0;
+  $(id).textContent=sellable.length?`Sell all · ${total} ◈`:'Sell all';
+}
+function sellAll(area) {
+  const cards=area==='collection-cards'?game.owned:game.cards;
+  const result=game.sellAll(cards.map(c=>c.id));
+  if(!result.count)return;
+  const byId=new Map(game.inventory.map(c=>[c.id,c]));
+  document.querySelectorAll('[data-card-id]').forEach(el=>syncCard(el,byId.get(Number(el.dataset.cardId))));
+  renderCards('collection-cards',game.owned);
+  update();
+  announce(`Sold ${result.count} cards for ${result.value} coins. Balance ${game.balance}.`);
+  if(area==='collection-cards')$('close-collection').focus({preventScroll:true});
+  else ($('next').disabled?$('collection'):$('next')).focus({preventScroll:true});
+}
 function update() {
   ['balance','packs','spent','earned'].forEach(key=>$(key).textContent=game[key]);
   const net=game.earned-game.spent;
@@ -54,6 +72,9 @@ function update() {
   $('stage-title').textContent=game.packs?'Your latest pack.':'Your first pack.';
   $('instruction').textContent=!game.packs?'Start with 20 coins.':game.balance<20?'Reveal or sell cards to get more coins.':'Click to reveal. Click again to sell.';
   updateCollectionEmpty();
+  $('sell-all').hidden=game.packs===0;
+  updateSellButton('sell-all',game.cards);
+  updateSellButton('collection-sell-all',game.owned);
 }
 function buy(event) {
   if(opening||event.detail>1||!game.buy())return;
@@ -62,6 +83,8 @@ function buy(event) {
   $('cards').querySelector('button').focus({preventScroll:true});
   setTimeout(()=>{opening=false;update();},500);
 }
+$('sell-all').addEventListener('click',()=>sellAll('cards'));
+$('collection-sell-all').addEventListener('click',()=>sellAll('collection-cards'));
 $('open-pack').addEventListener('click',buy); $('next').addEventListener('click',buy);
 $('collection').addEventListener('click',()=>{renderCards('collection-cards',game.owned);updateCollectionEmpty();$('collection-dialog').showModal();});
 $('reset').addEventListener('click',()=>{game=new CardGame();opening=false;$('cards').replaceChildren();$('collection-cards').replaceChildren();update();announce('Reset. Balance 20 coins.');$('open-pack').focus({preventScroll:true});});

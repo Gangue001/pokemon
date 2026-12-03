@@ -7,10 +7,18 @@
     get canBuy() { return this.balance>=20; }
     buy() {
       if(!this.canBuy) return false;
-      const values=this.packs===0?[1,2,100,0,1]:later[(this.packs-1)%later.length];
+      const values=this.packs===0?[1,2,0,1,100]:later[(this.packs-1)%later.length];
       this.balance-=20; this.spent+=20; this.packs++;
       this.cards=values.map((value,i)=>({id:(this.packs-1)*5+i,pack:this.packs,value,revealed:false,sold:false,rarity:value===100?'gold':value===20?'purple':value>=3?'blue':'common'}));
       this.inventory.push(...this.cards); return true;
+    }
+    sellAll(ids) {
+      const selected=new Set(ids);
+      const cards=this.inventory.filter(c=>selected.has(c.id)&&c.revealed&&!c.sold);
+      const value=cards.reduce((sum,c)=>sum+c.value,0);
+      cards.forEach(c=>{c.sold=true;});
+      this.balance+=value;this.earned+=value;
+      return {count:cards.length,value};
     }
     interact(i) { return this.interactById(this.cards[i]?.id); }
     interactById(id) {
