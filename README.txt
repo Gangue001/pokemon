@@ -1,47 +1,81 @@
-COLLECTING OR GAMBLING?
+ONE MORE HAND?
 
-Open index.html in a modern browser; no installation required.
+Open index.html in a modern browser. No installation required.
 Keep index.html, style.css, engine.js and app.js together.
-Internet is needed for Pokemon artwork. Original vector art works offline.
+Internet is needed for Pokemon art; original vector art is the offline fallback.
 
 PLAY
-- A pack costs 30 fictional coins; you start with 30.
-- Click a card to reveal it; click again to sell it once.
-- Sell all sells revealed cards in this pack. Collection's Sell all works across packs.
-- Buy another pack whenever you have 30 coins. Unsold cards stay in Collection.
-- Gold and orange reveals trigger a short glow, foil sweep and star burst.
-- Reduced-motion settings replace the motion with a static rare-card notice.
-- Reset or reload restarts with 30 coins and no cards.
-- Odds & details explains all probabilities.
+- Start with 30 fictional coins. Standard packs cost 30; Rare packs cost 100.
+- Both pools contain five cards. Choose the pool before opening.
+- Click to reveal, then click again to sell or claim a utility reward.
+- Sell all affects revealed cards only. Collection retains all unsold cards.
+- Free pack credits are redeemed before coins and only in the named pool.
+- Gold, orange, red/mythic, prismatic and utility reveals have visual effects.
+- Reduced-motion preferences are respected.
+- Bank offers fictional loans and repayments. Odds & rules explains everything.
+- Reset or reload clears all cards, free credits, loans and debt.
 
-ODDS (INDEPENDENTLY PER CARD, INCLUDING THE FIRST PACK)
-Orange / ultra rare: 1%, value 150
-Gold: 3%, value 100
-Purple: 2%, value 20
-Blue: 14%, value 3
-Common: 80%, value 0 or 1 with equal probability
-No guaranteed wins, fixed positions, or predetermined pack sequences.
-A pack has five independent rarity draws. Chance of at least one gold:
-1 - 0.97^5 = about 14.13%; chance of at least one orange:
-1 - 0.99^5 = about 4.90%. The 3% and 1% labels refer to each card.
-The expected full sale value per pack is 28.6 coins, versus its 30-coin cost.
-Actual outcomes vary; opening one pack may leave too few coins for another.
-Net = earned - spent. Balance = 30 + net. Unsold cards are not spendable.
+ODDS: INDEPENDENTLY PER CARD
+Rarity       Standard       Rare        Cash value
+Prismatic    0.005%         0.05%       2,000
+Mythic/red   0.02%          0.2%        500
+Orange       1%             3%          150
+Gold         3%             8%          100
+Purple       2%             12%         20
+Blue         6%             22%         3
+Green        10%            25%         2
+Common       77.975%        29.75%      0 or 1, equally likely
+There are no guaranteed wins, fixed positions or first-pack advantages.
+The rarity odds include both cash and utility cards of that rarity.
+
+UTILITY CARDS
+10% of each Blue-or-higher rarity becomes a utility instead of a cash card.
+Utility cards pay no coins. Sell once to claim:
+Blue / Replay: 1 free Standard pack
+Purple / Double Replay: 2 free Standard packs
+Gold / Rare Pass: 1 free Rare pack
+Orange / Twin Rare Pass: 2 free Rare packs
+Mythic / Debt Breaker: clear up to 500 existing debt
+Prismatic / Grand Pass: 5 free Rare packs
+Debt relief has no cash substitute; no debt means no benefit.
+Opening a free pack still counts as a round, uses that pool's odds, and adds interest.
+
+LOANS
+100 coins: 5% interest per opened pack
+300 coins: 8% interest per opened pack
+500 coins: 12% interest per opened pack
+1,000 coins: 18% interest per opened pack
+Loans stack. Each loan keeps its original rate. No origination fees.
+Each successful pack opening adds that percentage to each loan's outstanding
+balance, including previous interest. Interest is rounded to the nearest 0.01
+coin per loan, with half cents rounded up. Free packs also add interest.
+Example: borrow 100, then open twice: debt 100 -> 105 -> 110.25.
+Changing pools, borrowing, flipping cards, selling and failed purchases do not
+add interest. Borrowing is disabled if it would push debt above 5,000.
+Interest may take existing debt above that borrowing limit.
+Repay any positive amount up to available cash/debt, or choose Pay max.
+Repayments and Debt Breaker clear highest-rate loans first.
+
+ACCOUNTING
+Cash is spendable coins. Earnings are coin sale proceeds only, never loans.
+Spent counts paid pack purchases only; free packs count toward the pack total.
+NET = cash - outstanding debt - starting 30 coins.
+Interest reduces NET as it accrues. Borrowing and repayment do not change NET.
+Debt forgiveness increases NET. Unsold cards and free credits are not valued.
+All balances use integer cents internally to avoid cumulative currency errors.
 
 ARTWORK
-Each pack has five distinct species chosen randomly from the original 151.
-Pokemon selection is independent of rarity, so artwork does not predict value.
-Names and official artwork come from https://pokeapi.co/api/v2/pokemon/{id}/.
-API metadata is cached in localStorage; repeated requests share one promise.
-The browser caches image files normally. Requests time out after 6.5 seconds.
-If official art fails, the regular sprite is tried, then original vector art.
-Game state is held in memory and resets on reload; only artwork metadata persists.
-Pokemon names/art belong to Nintendo / Creatures / GAME FREAK.
-Unofficial educational project; not affiliated with Pokemon or PokeAPI.
+Pokemon cards show randomly selected species from the original 151, with no
+repeated species in the same pack. Species and rarity are independent.
+Utility cards use original symbolic artwork instead of Pokemon images.
+Names and images: https://pokeapi.co/api/v2/pokemon/{id}/
+Metadata is cached in localStorage; the browser caches images normally.
+Requests time out after 6.5 seconds. Failed official art tries the normal sprite,
+then original vector artwork. Reload resets the game, but not artwork caches.
+Pokemon belongs to Nintendo / Creatures / GAME FREAK. Unofficial educational project.
 
-PRESENT
-All pack outcomes are now random under the displayed fictional odds.
-The earlier scripted first win has been removed.
-These are teaching odds, not real Pokemon TCG pull rates.
-No real money, wagering, prizes or redemption.
+CLASSROOM USE
+Fictional odds, fictional debt, no real money, wagering, prizes or redemption.
+These are not real Pokemon TCG pull rates or real financial products.
 Keyboard: Tab, Enter/Space; Escape closes a dialog.
+Validation: node tests/engine.test.cjs
